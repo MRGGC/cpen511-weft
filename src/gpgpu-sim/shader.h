@@ -2496,9 +2496,12 @@ class shader_core_ctx : public core_t {
   friend class scheduler_unit;  // this is needed to use private issue warp.
   friend class TwoLevelScheduler;
   friend class LooseRoundRobbinScheduler;
-  virtual void issue_warp(register_set &warp, const warp_inst_t *pI,
-                          const active_mask_t &active_mask, unsigned warp_id,
-                          unsigned sch_id);
+  virtual warp_inst_t *issue_warp(register_set &warp, const warp_inst_t *pI,
+                                  const active_mask_t &active_mask,
+                                  unsigned warp_id, unsigned sch_id);
+  void co_issue_warp(warp_inst_t *composite, const warp_inst_t *next_inst,
+                     const active_mask_t &active_mask, unsigned warp_id,
+                     unsigned sch_id);
 
   void create_front_pipeline();
   void create_schedulers();
