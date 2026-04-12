@@ -681,6 +681,10 @@ void shader_core_config::reg_options(class OptionParser *opp) {
   option_parser_register(
       opp, "-gpgpu_num_simd_sets", OPT_UINT32, &gpgpu_num_simd_sets,
       "Number of SIMD sets to partition lanes into (default = 1)", "1");
+  option_parser_register(
+      opp, "-gpgpu_enable_compaction", OPT_BOOL, &gpgpu_enable_compaction,
+      "Enable thread compaction into fewer SIMD sets (default = disabled)",
+      "0");
 
   for (unsigned j = 0; j < SPECIALIZED_UNIT_NUM; ++j) {
     std::stringstream ss;

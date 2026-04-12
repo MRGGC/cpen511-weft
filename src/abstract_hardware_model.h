@@ -1183,6 +1183,8 @@ class warp_inst_t : public inst_t {
 
   // SIMD lane partitioning
   void compute_simd_sets(unsigned num_sets, unsigned set_width);
+  void compute_simd_sets_compacted(unsigned num_sets, unsigned set_width,
+                                   unsigned start_set = 0);
   const std::vector<simd_set_info> &get_simd_sets() const {
     return m_simd_sets;
   }
