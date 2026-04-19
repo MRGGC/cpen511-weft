@@ -1404,7 +1404,7 @@ class checkpoint {
   unsigned radnom;
 };
 // Debug print macro for ITS (disabled by default)
-#define AWARE_DEBUG_PRINT 1
+#define AWARE_DEBUG_PRINT 0
 #define AWARE_DPRINTF(...)      \
   if (AWARE_DEBUG_PRINT) {      \
     printf(__VA_ARGS__);        \

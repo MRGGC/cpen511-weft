@@ -1960,6 +1960,7 @@ class shader_core_config : public core_config {
   unsigned gpgpu_compaction_mode;       // 0=none, 1=xor-static, 2=full
   unsigned gpgpu_opndcoll_read_latency; // extra cycles to collector
   unsigned gpgpu_co_issue_priority;     // 0=greedy..4=same-PC
+  bool gpgpu_simd_partitioning_debug;   // verbose SIMD_SETS printf gate
 
   unsigned n_simt_cores_per_cluster;
   unsigned n_simt_clusters;
