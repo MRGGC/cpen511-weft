@@ -48,6 +48,8 @@ void mem_access_t::init(gpgpu_context *ctx) {
   m_uid = ++(gpgpu_ctx->sm_next_access_uid);
   m_addr = 0;
   m_req_size = 0;
+  m_source_wid = (unsigned)-1;
+  m_source_split_id = (unsigned)-1;
 }
 
 void warp_inst_t::issue(const active_mask_t &mask, unsigned warp_id,
@@ -187,6 +189,14 @@ void warp_inst_t::set_source_inst_on_sets(const inst_t *src) {
   for (unsigned s = 0; s < m_simd_sets.size(); s++) {
     if (m_simd_sets[s].valid) {
       m_simd_sets[s].source_inst = src;
+    }
+  }
+}
+
+void warp_inst_t::set_split_id_on_sets(unsigned split_id) {
+  for (unsigned s = 0; s < m_simd_sets.size(); s++) {
+    if (m_simd_sets[s].valid) {
+      m_simd_sets[s].split_id = split_id;
     }
   }
 }
