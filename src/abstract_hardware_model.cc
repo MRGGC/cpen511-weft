@@ -50,6 +50,7 @@ void mem_access_t::init(gpgpu_context *ctx) {
   m_req_size = 0;
   m_source_wid = (unsigned)-1;
   m_source_split_id = (unsigned)-1;
+  m_source_list.clear();
 }
 
 void warp_inst_t::issue(const active_mask_t &mask, unsigned warp_id,
