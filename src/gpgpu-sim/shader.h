@@ -196,6 +196,9 @@ class shd_warp_t {
     n_completed++;
   }
   bool test_active(unsigned lane) { return m_active_threads.test(lane); }
+  const std::bitset<MAX_WARP_SIZE> &get_active_threads() const {
+    return m_active_threads;
+  }
 
   void set_last_fetch(unsigned long long sim_cycle) {
     m_last_fetch = sim_cycle;
