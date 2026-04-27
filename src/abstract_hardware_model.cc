@@ -2493,6 +2493,7 @@ const simt_mask_t &simt_reconvergence_table::get_active_mask(unsigned num) {
   return m_recvg_table[num].m_active_mask;
 }
 
+
 simt_reconvergence_table_entry simt_reconvergence_table::get_recvg_entry(
     unsigned num) {
   return m_recvg_table[num];
