@@ -305,6 +305,14 @@ void warp_inst_t::set_split_id_on_sets(unsigned split_id) {
   }
 }
 
+void warp_inst_t::set_source_mask_on_sets(const active_mask_t &mask) {
+  for (unsigned s = 0; s < m_simd_sets.size(); s++) {
+    if (m_simd_sets[s].valid) {
+      m_simd_sets[s].source_mask = mask;
+    }
+  }
+}
+
 void warp_inst_t::merge_simd_sets(
     const std::vector<simd_set_info> &other_sets) {
   assert(m_simd_sets.size() == other_sets.size());
